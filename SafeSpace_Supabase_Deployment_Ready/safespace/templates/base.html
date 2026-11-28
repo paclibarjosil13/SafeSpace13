@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SafeSpace{% endblock %} · SafeSpace</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-page="{% block page %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  {% block header %}
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/" aria-label="SafeSpace home"><span class="brand-mark" aria-hidden="true">◐</span> SafeSpace</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/report">Report a concern</a>
+        <a href="/status">Check status</a>
+        <a href="/privacy">Privacy</a>
+        <a class="nav-staff" href="/staff/login">Staff sign in</a>
+      </nav>
+    </div>
+  </header>
+  {% endblock %}
+  <main id="main" class="container">{% block content %}{% endblock %}</main>
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>If someone is in immediate danger,</strong> tell a trusted adult or school authority right now, or contact local emergency services. Do not wait for a reply from this website.</p>
+      <p class="muted">SafeSpace supports responsible reporting and case management. It is not an emergency service or a substitute for trained school personnel.</p>
+    </div>
+  </footer>
+  {% endblock %}
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

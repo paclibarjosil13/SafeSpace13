@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block page %}home{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>A safe, private place to speak up</h1>
+  <p class="lead">SafeSpace helps students, parents and staff report bullying or harassment so that trained school guidance staff can respond with care.</p>
+  <div class="actions">
+    <a class="btn btn-primary btn-lg" href="/report">Report a concern</a>
+    <a class="btn btn-secondary btn-lg" href="/status">Check a report's status</a>
+  </div>
+</section>
+
+<div class="notice notice-urgent" role="note">
+  <strong>In immediate danger?</strong> Tell a trusted adult or school authority right now, or contact local emergency services. Please do not wait for a response from this website.
+</div>
+
+<section aria-labelledby="how">
+  <h2 id="how">How reporting works</h2>
+  <ol class="steps">
+    <li><h3>Tell us what happened</h3><p>Fill in a short form. Share only what is needed to understand the situation.</p></li>
+    <li><h3>Keep your private code</h3><p>You receive a reference code once. It is the only way to check progress, so store it safely.</p></li>
+    <li><h3>Staff review</h3><p>Authorised guidance staff review the report and record follow-up actions.</p></li>
+    <li><h3>Check progress</h3><p>Use your code to see a simple status. Details and staff notes are never shown.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="privacy-h">
+  <h2 id="privacy-h">Your privacy</h2>
+  <div class="cards">
+    <article class="card"><h3>Anonymous option</h3><p>You can report without giving your name. Contact details are always optional. Anonymous does not mean untraceable in every situation — <a href="/privacy">read exactly what is and is not collected</a>.</p></article>
+    <article class="card"><h3>No public lists</h3><p>Reports are never displayed publicly. Only authorised staff who sign in can read them.</p></article>
+    <article class="card"><h3>Minimum information</h3><p>We ask only for what the school needs to respond. Please avoid sharing unrelated personal details.</p></article>
+  </div>
+</section>
+{% endblock %}

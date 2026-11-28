@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Privacy notice{% endblock %}
+{% block page %}privacy{% endblock %}
+{% block content %}
+<h1>Privacy notice</h1>
+<div class="notice" role="note"><strong>Draft for school review.</strong> This notice describes how the SafeSpace software behaves. The school must review and adopt its own policies, retention periods and legal basis before real use. Nothing here claims legal compliance.</div>
+
+<h2>What we collect</h2>
+<ul>
+  <li><strong>Report content:</strong> date, category, general location, description, and optional details about people involved, witnesses and evidence (as text only).</li>
+  <li><strong>Reporter type</strong> (student, parent/guardian, staff, other).</li>
+  <li><strong>Name:</strong> only if you do not choose anonymous. Never stored for anonymous reports.</li>
+  <li><strong>Contact details:</strong> always optional. If you provide them — even on an anonymous report — authorised staff can see them.</li>
+  <li><strong>A private reference code</strong> we generate for you.</li>
+</ul>
+
+<h2>What "anonymous" means here</h2>
+<p>An anonymous report does not store your name and does not ask for contact details. It does <strong>not</strong> guarantee that you cannot be identified: the content you write (for example specific events or people), or contact details you choose to add, may point to you. Staff may also be unable to follow up with you.</p>
+
+<h2>Technical data</h2>
+<p>Your IP address is used only briefly in the server's memory to limit repeated requests (to prevent abuse) and is not saved with your report. Standard web-server logs kept by the hosting provider may include IP addresses and request times; SafeSpace does not write report text, names or contact details to its logs. A one-time random submission key is stored as a one-way hash to prevent accidental duplicate submissions.</p>
+
+<h2>Who can see reports</h2>
+<p>Only authorised school guidance staff and administrators who sign in. Reports are never listed, searchable or visible publicly. With your reference code, anyone can see only a simple status.</p>
+
+<h2>Retention and deletion</h2>
+<p>[School to complete] How long reports are kept, who may approve deletion, and how requests are handled must be set by the school. The software lets administrators permanently delete a report and its follow-up records; closing a report is the safer default. See <code>docs/PRIVACY_AND_RETENTION.md</code>.</p>
+
+<h2>Need help right now?</h2>
+<p>Speak to a trusted adult, a guidance counsellor, or local emergency services. This website is not monitored in real time.</p>
+{% endblock %}

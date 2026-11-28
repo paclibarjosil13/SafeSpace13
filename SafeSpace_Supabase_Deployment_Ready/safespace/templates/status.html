@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Check status{% endblock %}
+{% block page %}status{% endblock %}
+{% block content %}
+<h1>Check a report's status</h1>
+<p class="muted">Enter the private reference code you received after submitting. You will only see a simple status — never report details or staff notes.</p>
+<form id="status-form" class="form narrow" novalidate>
+  <div class="field">
+    <label for="reference_code">Reference code</label>
+    <input id="reference_code" name="reference_code" type="text" placeholder="SS-XXXXX-XXXXX" maxlength="20" autocomplete="off" spellcheck="false" required>
+    <p class="error" id="err-reference_code" role="alert"></p>
+  </div>
+  <button class="btn btn-primary" type="submit" id="status-btn">Check status</button>
+</form>
+<section id="status-result" class="card result" hidden tabindex="-1" aria-live="polite"></section>
+{% endblock %}

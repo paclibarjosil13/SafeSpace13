@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Staff sign in{% endblock %}
+{% block page %}login{% endblock %}
+{% block content %}
+<h1>Staff sign in</h1>
+<p class="muted">For authorised school guidance staff and administrators only.</p>
+<form id="login-form" class="form narrow" novalidate>
+  <div class="field">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="username" required>
+    <p class="error" id="err-email" role="alert"></p>
+  </div>
+  <div class="field">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <p class="error" id="err-password" role="alert"></p>
+  </div>
+  <p class="error" id="form-error" role="alert"></p>
+  <button class="btn btn-primary" id="login-btn" type="submit">Sign in</button>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}"></script>{% endblock %}

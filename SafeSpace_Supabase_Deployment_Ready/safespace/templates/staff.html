@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Staff{% endblock %}
+{% block page %}staff{% endblock %}
+{% block header %}
+<header class="site-header staff-header">
+  <div class="container header-row">
+    <a class="brand" href="/staff" aria-label="SafeSpace staff home"><span class="brand-mark" aria-hidden="true">◐</span> SafeSpace <small>Staff</small></a>
+    <nav class="nav" id="staff-nav" aria-label="Staff" hidden>
+      <a href="#/dashboard" data-view="dashboard">Dashboard</a>
+      <a href="#/reports" data-view="reports">Reports</a>
+      <a href="#/analytics" data-view="analytics">Analytics</a>
+      <a href="#/settings" data-view="settings">Settings</a>
+      <span class="who" id="who"></span>
+      <button class="btn btn-small btn-secondary" id="logout-btn" type="button">Sign out</button>
+    </nav>
+  </div>
+</header>
+{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<p id="boot" class="muted">Checking your session…</p>
+
+<section id="view-dashboard" class="view" hidden aria-labelledby="h-dash">
+  <h1 id="h-dash">Dashboard</h1>
+  <div id="stat-cards" class="stat-grid"></div>
+  <div class="two-col">
+    <div class="card"><h2>Reports per day (last 30 days)</h2><div id="trend" class="trend" role="img" aria-label="Bar chart of reports per day"></div><p class="muted small" id="trend-note"></p></div>
+    <div class="card"><h2>Recent cases</h2><div id="recent" class="table-wrap"></div></div>
+  </div>
+</section>
+
+<section id="view-reports" class="view" hidden aria-labelledby="h-reports">
+  <h1 id="h-reports">Reports</h1>
+  <form id="filter-form" class="filters" novalidate>
+    <div class="field"><label for="f-q">Reference code</label><input id="f-q" name="q" type="search" placeholder="e.g. K7M2P" maxlength="40"></div>
+    <div class="field"><label for="f-status">Status</label><select id="f-status" name="status" data-options="statuses" data-any="Any"></select></div>
+    <div class="field"><label for="f-category">Category</label><select id="f-category" name="category" data-options="categories" data-any="Any"></select></div>
+    <div class="field"><label for="f-urgency">Urgency</label><select id="f-urgency" name="urgency" data-options="urgency_levels" data-any="Any"></select></div>
+    <div class="field"><label for="f-from">Incident from</label><input id="f-from" name="date_from" type="date"></div>
+    <div class="field"><label for="f-to">Incident to</label><input id="f-to" name="date_to" type="date"></div>
+    <div class="filter-actions"><button class="btn btn-primary" type="submit">Apply</button><button class="btn btn-secondary" type="reset" id="filter-reset">Clear</button></div>
+  </form>
+  <p id="filter-error" class="error" role="alert"></p>
+  <div class="table-wrap"><table class="table" id="reports-table"><caption class="sr-only">Bullying reports</caption>
+    <thead><tr><th scope="col">Reference</th><th scope="col">Received</th><th scope="col">Incident date</th><th scope="col">Category</th><th scope="col">Urgency</th><th scope="col">Status</th><th scope="col">Assigned</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody id="reports-body"></tbody></table></div>
+  <div id="reports-empty" class="empty" hidden>No reports match your filters.</div>
+  <nav class="pager" id="pager" aria-label="Pagination"></nav>
+</section>
+
+<section id="view-analytics" class="view" hidden aria-labelledby="h-an">
+  <h1 id="h-an">Analytics</h1>
+  <form id="range-form" class="filters" novalidate>
+    <div class="field"><label for="r-from">Received from</label><input id="r-from" name="date_from" type="date"></div>
+    <div class="field"><label for="r-to">Received to</label><input id="r-to" name="date_to" type="date"></div>
+    <div class="field"><label for="r-status">Status</label><select id="r-status" name="status" data-options="statuses" data-any="Any"></select></div>
+    <div class="filter-actions"><button class="btn btn-primary" type="submit">Update</button><button class="btn btn-secondary" type="button" id="export-btn">Export CSV</button></div>
+  </form>
+  <p id="range-error" class="error" role="alert"></p>
+  <div id="summary" class="two-col"></div>
+  <p class="muted small">The CSV export is minimised: no names, contact details, descriptions, people involved or reference codes.</p>
+</section>
+
+<section id="view-settings" class="view" hidden aria-labelledby="h-set">
+  <h1 id="h-set">Settings</h1>
+  <div class="card narrow-card">
+    <h2>Your profile</h2>
+    <form id="profile-form" class="form" novalidate>
+      <div class="field"><label for="p-name">Display name</label><input id="p-name" name="display_name" type="text" maxlength="80" required><p class="error" id="err-display_name" role="alert"></p></div>
+      <dl class="meta"><dt>Email</dt><dd id="p-email"></dd><dt>Role</dt><dd id="p-role"></dd></dl>
+      <button class="btn btn-primary" type="submit">Save profile</button>
+    </form>
+  </div>
+  <div id="admin-panel" hidden>
+    <div class="card">
+      <h2>Staff accounts</h2>
+      <div class="table-wrap"><table class="table"><caption class="sr-only">Staff accounts</caption>
+        <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Active</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody id="users-body"></tbody></table></div>
+    </div>
+    <div class="card narrow-card">
+      <h2>Add staff account</h2>
+      <form id="user-form" class="form" novalidate>
+        <div class="field"><label for="u-name">Display name</label><input id="u-name" name="display_name" type="text" maxlength="80" required><p class="error" id="err-u-display_name" role="alert"></p></div>
+        <div class="field"><label for="u-email">Email</label><input id="u-email" name="email" type="email" required><p class="error" id="err-u-email" role="alert"></p></div>
+        <div class="field"><label for="u-pass">Temporary password (10+ characters)</label><input id="u-pass" name="password" type="password" autocomplete="new-password" minlength="10" required><p class="error" id="err-u-password" role="alert"></p></div>
+        <div class="field"><label for="u-role">Role</label><select id="u-role" name="role"><option value="guidance_staff">Guidance staff</option><option value="admin">Admin</option></select></div>
+        <button class="btn btn-primary" type="submit">Create account</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<dialog id="report-dialog" class="dialog" aria-labelledby="rd-title">
+  <div class="dialog-head"><h2 id="rd-title">Report</h2><button class="btn btn-small btn-secondary" type="button" id="rd-close" aria-label="Close">Close</button></div>
+  <div id="rd-body"></div>
+</dialog>
+<dialog id="confirm-dialog" class="dialog small-dialog" aria-labelledby="cd-title">
+  <h2 id="cd-title">Please confirm</h2>
+  <p id="cd-msg"></p>
+  <div class="actions"><button class="btn btn-secondary" type="button" id="cd-no">Cancel</button><button class="btn btn-danger" type="button" id="cd-yes">Yes, delete</button></div>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

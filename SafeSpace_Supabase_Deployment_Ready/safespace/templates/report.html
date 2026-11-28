@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Report a concern{% endblock %}
+{% block page %}report{% endblock %}
+{% block content %}
+<h1>Report a concern</h1>
+<div class="notice notice-urgent" role="note"><strong>In immediate danger?</strong> Tell a trusted adult or call local emergency services now. This form is not monitored in real time.</div>
+
+<section id="form-panel">
+  <p class="muted">Fields marked <span class="req">*</span> are required. Your report goes only to authorised school staff.</p>
+  <form id="report-form" class="form" novalidate autocomplete="off">
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <fieldset>
+      <legend>About you</legend>
+      <div class="field">
+        <label for="reporter_type">I am a <span class="req">*</span></label>
+        <select id="reporter_type" name="reporter_type" required data-options="reporter_types"></select>
+        <p class="hint">Helps staff understand who is reporting.</p>
+        <p class="error" id="err-reporter_type" role="alert"></p>
+      </div>
+      <div class="field check">
+        <input type="checkbox" id="is_anonymous" name="is_anonymous">
+        <label for="is_anonymous">Submit anonymously (do not store my name)</label>
+        <p class="hint">Anonymous reports are still reviewed. Staff may be less able to follow up with you. See the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>.</p>
+      </div>
+      <div class="field" id="name-field">
+        <label for="reporter_name">Your name <span class="req">*</span></label>
+        <input id="reporter_name" name="reporter_name" type="text" maxlength="100" autocomplete="name">
+        <p class="error" id="err-reporter_name" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="reporter_contact">Contact (email or phone) — optional</label>
+        <input id="reporter_contact" name="reporter_contact" type="text" maxlength="120" autocomplete="off">
+        <p class="hint">Only add this if you are happy for staff to contact you. If you add it, staff will be able to see it, even on an anonymous report.</p>
+        <p class="error" id="err-reporter_contact" role="alert"></p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>What happened</legend>
+      <div class="grid-2">
+        <div class="field">
+          <label for="incident_date">Date it happened <span class="req">*</span></label>
+          <input id="incident_date" name="incident_date" type="date" required>
+          <p class="error" id="err-incident_date" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="incident_category">Type of concern <span class="req">*</span></label>
+          <select id="incident_category" name="incident_category" required data-options="categories"></select>
+          <p class="error" id="err-incident_category" role="alert"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="incident_location">General location — optional</label>
+        <input id="incident_location" name="incident_location" type="text" maxlength="100" placeholder="e.g. hallway, online, bus">
+        <p class="hint">A general area is enough. Avoid very precise details unless needed.</p>
+        <p class="error" id="err-incident_location" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="description">Describe what happened <span class="req">*</span></label>
+        <textarea id="description" name="description" rows="6" minlength="10" maxlength="4000" required></textarea>
+        <p class="hint"><span id="desc-count">0</span>/4000 characters. Stick to facts: what was said or done, how often, and how it affected you.</p>
+        <p class="error" id="err-description" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="urgency_level">How urgent does this feel?</label>
+        <select id="urgency_level" name="urgency_level" data-options="urgency_levels"></select>
+        <p class="hint">This helps staff prioritise. It does not replace getting help right away in an emergency.</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Other details — optional</legend>
+      <div class="field">
+        <label for="people_involved">People involved</label>
+        <textarea id="people_involved" name="people_involved" rows="2" maxlength="500"></textarea>
+        <p class="hint">Share only what is needed. Names or descriptions are fine.</p>
+        <p class="error" id="err-people_involved" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="witness_details">Witnesses</label>
+        <textarea id="witness_details" name="witness_details" rows="2" maxlength="500"></textarea>
+        <p class="error" id="err-witness_details" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="evidence_file_metadata">Evidence you have (description only)</label>
+        <textarea id="evidence_file_metadata" name="evidence_file_metadata" rows="2" maxlength="500" placeholder="e.g. screenshots saved on my phone"></textarea>
+        <p class="hint">File uploads are not available. Describe what you have and keep it safe; staff can ask for it. Please do not paste links.</p>
+        <p class="error" id="err-evidence_file_metadata" role="alert"></p>
+      </div>
+    </fieldset>
+
+    <div class="form-footer">
+      <p class="hint"><strong>What happens next:</strong> you will receive a private reference code (shown once). Authorised staff review your report and update its status.</p>
+      <p class="error" id="form-error" role="alert"></p>
+      <button class="btn btn-primary btn-lg" type="submit" id="submit-btn">Submit report</button>
+    </div>
+  </form>
+</section>
+
+<section id="confirm-panel" class="confirm" hidden tabindex="-1" aria-live="polite">
+  <h2>Thank you — your report was received</h2>
+  <p>Your private reference code is:</p>
+  <p class="code" id="ref-code" aria-label="Reference code"></p>
+  <div class="actions">
+    <button class="btn btn-secondary" id="copy-code" type="button">Copy code</button>
+    <button class="btn btn-secondary" id="print-code" type="button">Print</button>
+  </div>
+  <div class="notice" role="note"><strong>Keep this code safe.</strong> It is shown only once and cannot be recovered. Anyone with the code can see the report's status (nothing else), so do not share it publicly. Use it on the <a href="/status">status page</a>.</div>
+  <p><a class="btn btn-primary" href="/">Return home</a></p>
+</section>
+{% endblock %}
+{% block scripts %}{% endblock %}
